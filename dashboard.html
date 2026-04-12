@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Almanac</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js Injection for Visuals Requirement -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body id="page-dashboard">
+    <!-- Shared Navigation -->
+    <nav class="sidebar">
+        <h2>ALMANAC</h2>
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active">Live Dashboard</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="marks.html">Semester Marks</a></li>
+            <li><a href="reports.html">Reports & Analysis</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h1>Welcome back, <span id="student-name-header">...</span></h1>
+                <p>Live Overview of Your Academic Progress</p>
+            </div>
+            <button class="btn" onclick="openProfileModal()">Edit Profile</button>
+        </header>
+
+        <!-- Dynamic Personal Profile Card -->
+        <section class="card highlight" style="margin-bottom: 2rem;">
+            <div class="profile-grid">
+                <img src="" alt="Profile Picture" id="profile-pic" class="profile-pic">
+                <div class="profile-info">
+                    <h3 id="profile-name">Loading Name...</h3>
+                    <div class="profile-details">
+                        <span style="font-weight: bold; color: var(--navy); margin-right: 15px;" id="profile-program">B.Sc Program</span>
+                        <span id="profile-email">📧 Loading...</span>
+                        <span id="profile-phone" style="margin-left: 15px;">📱 Loading...</span>
+                    </div>
+                    <p class="profile-bio" id="profile-bio">"Loading bio..."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Edit Profile Modal -->
+        <div id="profile-modal" class="modal">
+            <div class="modal-content">
+                <h3>Edit Personal Info & Picture</h3>
+                <form id="edit-profile-form" onsubmit="submitProfileForm(event)">
+                    <div class="form-group">
+                        <label>Upload Profile Picture</label>
+                        <input type="file" id="edit-pic" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="edit-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="edit-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Short Bio</label>
+                        <textarea id="edit-bio" rows="3" required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" onclick="closeProfileModal()">Cancel</button>
+                        <button type="submit" class="btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <section class="card-grid">
+            <div class="card highlight">
+                <h3>Overall CGPA</h3>
+                <div class="dynamic-data" id="cgpa-display">0.0</div>
+            </div>
+            <div class="card">
+                <h3>Overall Attendance</h3>
+                <div class="dynamic-data" style="color: var(--navy)" id="attendance-display">0.0%</div>
+            </div>
+            <div class="card">
+                <h3>Subject Marks Graph</h3>
+                <div class="small-chart-container">
+                    <canvas id="dashChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h3>Latest Announcements</h3>
+            <div id="recent-announcements">
+                <span class="loader">Fetching from Python...</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="script_v2.js"></script>
+</body>
+</html>

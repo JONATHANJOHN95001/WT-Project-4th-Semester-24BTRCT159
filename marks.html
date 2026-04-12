@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Marks | Almanac</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body id="page-marks">
+    <!-- Shared Navigation -->
+    <nav class="sidebar">
+        <h2>ALMANAC</h2>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Live Dashboard</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="marks.html" class="active">Semester Marks</a></li>
+            <li><a href="reports.html">Reports & Analysis</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Semester Marks & Analytics</h1>
+            <p>Your validated grades and core academic strengths mapping</p>
+        </header>
+
+        <section class="card-grid">
+            <div class="card highlight">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks Obtained</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marks-tbody">
+                        <tr><td colspan="3" class="loader">Loading dynamic marks data from Python...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3 style="text-align: center;">Academic Radar Map</h3>
+                <div class="chart-container">
+                    <canvas id="marksChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script_v2.js"></script>
+</body>
+</html>

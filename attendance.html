@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance | Almanac</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body id="page-attendance">
+    <!-- Shared Navigation -->
+    <nav class="sidebar">
+        <h2>ALMANAC</h2>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Live Dashboard</a></li>
+            <li><a href="attendance.html" class="active">Attendance</a></li>
+            <li><a href="marks.html">Semester Marks</a></li>
+            <li><a href="reports.html">Reports & Analysis</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Subject Attendance</h1>
+            <p>Track your real-time presence across all courses</p>
+        </header>
+
+        <section class="card-grid">
+            <div class="card highlight" style="grid-column: span 2;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Attended / Total</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-tbody">
+                        <tr><td colspan="3" class="loader">Loading dynamic attendance data from Python...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h3 style="text-align: center;">Visual Breakdown</h3>
+                <div class="small-chart-container">
+                    <canvas id="attChart"></canvas>
+                </div>
+                <p style="text-align:center; color: var(--text-muted); margin-top: 15px;">Hover over chart for details</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script_v2.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+:root {
+    --navy: #0F172A;
+    --navy-light: rgba(15, 23, 42, 0.6);
+    --red: #FF3366;
+    --red-alert: #FF5C77;
+    --white: rgba(255, 255, 255, 0.85);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { 
+    /* Static premium background to stop lag */
+    background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+    color: var(--text-dark); 
+    display: flex; 
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Sidebar */
+.sidebar { 
+    width: 280px; 
+    background: #0F172A;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    color: #fff; 
+    padding: 2.5rem 2rem; 
+    display: flex; 
+    flex-direction: column; 
+    box-shadow: 10px 0 30px rgba(0,0,0,0.1); 
+    z-index: 10;
+}
+
+.sidebar h2 { 
+    color: var(--red); 
+    font-size: 2rem; 
+    margin-bottom: 2.5rem; 
+    font-weight: 800; 
+    text-shadow: 0 0 15px rgba(255,51,102,0.4);
+    letter-spacing: 2px;
+}
+
+.nav-links { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+.nav-links a { 
+    color: #cbd5e1; 
+    text-decoration: none; 
+    font-size: 1.1rem; 
+    padding: 12px 20px; 
+    border-radius: 12px; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    display: block; 
+    position: relative;
+    overflow: hidden;
+}
+.nav-links a:hover, .nav-links a.active { 
+    background: var(--red); 
+    color: #fff;
+    transform: translateX(10px); 
+    box-shadow: 0 10px 20px rgba(255,51,102,0.3);
+}
+
+.main-content { 
+    flex-grow: 1; 
+    padding: 3rem 4rem; 
+    overflow-y: auto; 
+    animation: fadeInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+header { 
+    margin-bottom: 3rem; 
+    position: relative;
+}
+header h1 { 
+    color: var(--navy); 
+    font-size: 3rem; 
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+header p { color: var(--text-muted); font-size: 1.1rem; margin-top: 5px; }
+
+/* Fluid Glassmorphism Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-bottom: 3rem; }
+
+.card { 
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem; 
+    border-radius: 24px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+    transition: all 0.3s ease; 
+    display:flex; 
+    flex-direction:column; 
+    position: relative;
+    overflow: hidden;
+}
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--navy), var(--red));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.card:hover::before { opacity: 1; }
+
+.card:hover { 
+    transform: translateY(-12px) scale(1.02); 
+    box-shadow: 0 25px 45px rgba(0,0,0,0.1); 
+}
+.card.highlight { border-top: 5px solid var(--red); }
+.card h3 { color: var(--navy); margin-bottom: 1.5rem; font-size: 1.4rem; font-weight: 800; }
+.dynamic-data { 
+    font-size: 3.5rem; 
+    font-weight: 800; 
+    color: var(--red); 
+    text-shadow: 0 10px 20px rgba(255,51,102,0.2);
+}
+
+/* Profile Grid Smoothness */
+.profile-grid { display: grid; grid-template-columns: 140px 1fr; gap: 2.5rem; align-items: center; }
+.profile-pic { 
+    width: 140px; height: 140px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 5px solid #fff; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card:hover .profile-pic { transform: scale(1.08) rotate(3deg); }
+
+.profile-info h3 { margin-bottom: 0.5rem; font-size: 1.8rem; }
+.profile-details span { 
+    display: inline-block;
+    background: rgba(15, 23, 42, 0.05);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    transition: background 0.3s ease;
+}
+.profile-details span:hover { background: rgba(15, 23, 42, 0.1); }
+.profile-bio { margin-top: 1rem; font-style: italic; color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
+
+/* Fluid Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index: 1000; animation: fadeIn 0.4s ease; }
+.modal-content { background: #fff; padding: 3rem; border-radius: 24px; width: 450px; max-width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.2); transform: scale(0.9); animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes modalPop { to { transform: scale(1); } }
+.modal-content h3 { color: var(--navy); margin-bottom: 2rem; font-size: 1.5rem;}
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
+.form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border: 2px solid #e2e8f0; border-radius: 12px; outline: none; transition: 0.3s; background: #f8fafc; font-family: 'Poppins', sans-serif;}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--red); background: #fff; box-shadow: 0 5px 15px rgba(255,51,102,0.1); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 15px; margin-top: 2rem; }
+
+/* Tables Restyled for Fluidity */
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; background: transparent; }
+.data-table th, .data-table td { padding: 18px 20px; text-align: left; background: var(--glass-bg); }
+.data-table th { background-color: var(--navy); color: #fff; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
+.data-table tr td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; font-weight: 600; color: var(--navy); }
+.data-table tr td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+.data-table tr { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; }
+.data-table tbody tr:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.05); position: relative; z-index: 2;}
+
+/* Progress Buttons */
+.progress-container { width: 100%; background-color: #cbd5e1; border-radius: 10px; height: 12px; overflow: hidden; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, var(--navy), #3b82f6); transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); border-radius: 10px; }
+.progress-bar.warning { background: linear-gradient(90deg, var(--red-alert), #ef4444); }
+
+/* Buttons */
+.btn { background: linear-gradient(135deg, var(--red), #ff5c77); color: #fff; border: none; padding: 10px 24px; font-size: 1rem; border-radius: 10px; cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-weight: 600; box-shadow: 0 5px 15px rgba(255,51,102,0.3); }
+.btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 8px 25px rgba(255,51,102,0.5); }
+.btn.secondary { background: #e2e8f0; color: var(--text-dark); box-shadow: none; }
+.btn.secondary:hover { background: #cbd5e1; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+/* Animations & Utilities */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+.chart-container { position: relative; height: 350px; width: 100%; margin-top: 2rem; }
+.small-chart-container { position: relative; height: 250px; width: 100%; margin-top: 1rem; }
+.feed-item { padding: 1.5rem; background: var(--glass-bg); border-left: 6px solid var(--navy); border-radius: 12px; margin-bottom: 1.5rem; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.feed-item:hover { transform: translateX(12px) scale(1.01); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+.loader { color: var(--navy-light); font-style: italic; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }

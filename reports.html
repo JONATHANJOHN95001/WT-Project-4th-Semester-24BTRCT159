@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports | Almanac</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body id="page-reports">
+    <!-- Shared Navigation -->
+    <nav class="sidebar">
+        <h2>ALMANAC</h2>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Live Dashboard</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="marks.html">Semester Marks</a></li>
+            <li><a href="reports.html" class="active">Reports & Analysis</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Official Reports</h1>
+            <p>Generate and Download your Academic Documents</p>
+        </header>
+
+        <section class="card-grid">
+            <div class="card highlight">
+                <h3>End Semester Progress Report</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Contains your full marksheets, attendance breakdown, and CGPA calculations.</p>
+                <button class="btn" id="dl-pdf-btn" onclick="generateOfficialReport()">Download PDF</button>
+            </div>
+            
+            <div class="card">
+                <h3>Tuition Fee Receipt</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Download your official fee payment receipts for the current academic year.</p>
+                <button class="btn" style="background-color: var(--navy)" onclick="alert('Downloading Receipt...')">Download Receipt</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script_v2.js"></script>
+</body>
+</html>

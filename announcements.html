@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Announcements | Almanac</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-announcements">
+    <!-- Shared Navigation -->
+    <nav class="sidebar">
+        <h2>ALMANAC</h2>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Live Dashboard</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="marks.html">Semester Marks</a></li>
+            <li><a href="reports.html">Reports & Analysis</a></li>
+            <li><a href="announcements.html" class="active">Announcements</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Campus Announcements</h1>
+            <p>Stay informed with the latest updates from the University</p>
+        </header>
+
+        <section class="card-grid" style="grid-template-columns: 1fr;">
+            <div class="card" id="announcements-container">
+                <span class="loader">Fetching latest announcements from Python...</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="script_v2.js"></script>
+</body>
+</html>
